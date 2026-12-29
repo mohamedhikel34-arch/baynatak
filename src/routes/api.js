@@ -153,7 +153,9 @@ get('/api/health', (req, res) => {
     ok: true,
     payment: payments.status().mode,
     paymobReady: payments.status().paymobReady,
-    storage: 'local-json',
+    // الوضع الحقيقي للتخزين (مش ثابت) — عشان الفحص يبان بصراحة
+    storage: require('../config').supabaseBackend ? 'supabase' : 'local-json',
+    backend: require('../config').dataBackend,
     supabaseConfigured: require('../config').supabaseEnabled,
     time: new Date().toISOString(),
   });
