@@ -34,7 +34,8 @@ function publicUser(u) {
     id: u.id,
     name: u.name,
     email: u.email,
-    isAdmin: !!u.isAdmin,
+    // إيميل المالك بياخد صلاحية الإدارة تلقائيًا حتى لو الحساب قديم
+    isAdmin: !!u.isAdmin || isOwnerEmail(u.email),
     status: u.status,
     createdAt: u.createdAt,
     subscription: u.subscription || { plan: null, credits: 0, expiresAt: null, usedThisPeriod: 0 },
