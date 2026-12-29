@@ -58,3 +58,13 @@
 4. حذف الملف → الكائن يختفي من Storage والصف يتعلّم `deleted_at`.
 5. فشل تحليل مصطنع → `analysis_jobs.refunded=true` وإعادة المحاولة بدون خصم.
 6. تشغيل `npm test` (113 تحقق) + `node dev/supabase-smoke.js` (12) — كلهم أخضر.
+
+
+## حالة النشر الحي (٢٩ ديسمبر ٢٠٢٦)
+
+- **الرابط:** https://baynatak.onrender.com — محمي بـ Basic auth (SITE_PASSWORD).
+- **Render:** service `srv-dcpjlvss728c73cdre10` · خطة Free · Docker · فرع main من `github.com/mohamedhikel34-arch/baynatak`.
+- **التخزين:** `DATA_BACKEND=supabase` — Postgres + Storage على مشروع `kcmavuecksxgrlmkpycn`. البيانات بتفضل بعد أي restart.
+- **متحقق على الرابط الحي:** تسجيل حساب (صف في profiles) → رفع xlsx (240 صف) → checkout → دفع تجريبي → الطلب completed → تقرير فيه 48,603.50 و405.03.
+- **حساب المالك:** أي إيميل في `OWNER_EMAILS` (افتراضيًا mohamedhikel34@gmail.com) بيبقى admin وغير محدود: مفيش دفع، مفيش سقف، ومفيش خصم من الرصيد.
+- **حدود معروفة:** الخدمة المجانية بتنام بعد ~١٥ دقيقة خمول (أول طلب بعدها ~٥٠ ثانية)، وحذف الملفات بعد ٣٠ يوم بيتم لما التطبيق يبقى صاحي.

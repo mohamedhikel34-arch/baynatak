@@ -25,6 +25,8 @@ services:
         sync: false                 # مفتاح publishable — يتكتب في لوحة Render
       - key: SUPABASE_SERVICE_ROLE_KEY
         sync: false                 # سر — يتكتب في لوحة Render فقط
+      - key: OWNER_EMAILS          # حسابات المالك: غير محدودة وبدون دفع
+        value: mohamedhikel34@gmail.com
       - key: DEMO_MODE
         value: "1"
       - key: SITE_PASSWORD        # كلمة مرور الموقع كله (تتولد تلقائيًا، شوفها في Environment)
