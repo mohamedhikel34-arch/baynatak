@@ -121,16 +121,13 @@ function upload({ user, settings, payStatus, businessTypes, plan = 'single', ent
           <div><span class="badge badge--navy">الخطوة ١</span><h3 style="margin:.4rem 0 0">إيه نوع نشاطك؟</h3></div>
           <span class="hint">الاختيار بيحدد نوع التحليل والمؤشرات المقترحة</span>
         </div>
-        <div class="field" style="margin-bottom:.6rem">
-          <input class="input" id="typeSearch" placeholder="ابحث… سوبرماركت، صيدلية، كافيه، مصنع" autocomplete="off">
-        </div>
-        <div class="type-grid" id="typeGrid">${types}</div>
+        <div class="type-chips" id="typeGrid" role="group" aria-label="اختر نوع النشاط">${types}</div>
         <div class="field hidden" id="customTypeField" style="margin-top:.75rem">
           <label for="customType">اكتب مجال نشاطك</label>
           <input class="input" id="customType" placeholder="مثال: مكتب محاسبة">
         </div>
         <input type="hidden" id="domainValue" value="">
-        <p class="hint" id="domainHint" style="margin-top:.6rem">لسه مختارتش مجال.</p>
+        <p class="hint" id="domainHint" style="margin-top:.7rem">اختار نوع النشاط الأول — ضغطة واحدة.</p>
       </div>
 
       <!-- 2) الملف -->

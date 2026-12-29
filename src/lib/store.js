@@ -41,6 +41,7 @@ const DEFAULT_SETTINGS = {
     { id: 'services', label: 'شركة خدمات', active: true },
     { id: 'wholesale', label: 'شركة توزيع أو جملة', active: true },
     { id: 'clinic', label: 'عيادة أو مركز طبي', active: true },
+    { id: 'logistics', label: 'شحن أو لوجستيك', active: true },
     { id: 'education', label: 'تعليم أو تدريب', active: true },
     { id: 'realestate', label: 'عقارات', active: true },
     { id: 'finance', label: 'مصروفات وإدارة مالية', active: true },

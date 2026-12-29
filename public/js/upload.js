@@ -21,7 +21,6 @@
 
   var el = {
     grid: document.getElementById('typeGrid'),
-    search: document.getElementById('typeSearch'),
     customField: document.getElementById('customTypeField'),
     custom: document.getElementById('customType'),
     domainValue: document.getElementById('domainValue'),
@@ -68,12 +67,6 @@
     el.grid.addEventListener('click', function (e) {
       var btn = e.target.closest('.type-option');
       if (btn) selectType(btn);
-    });
-    el.search.addEventListener('input', function () {
-      var q = el.search.value.trim();
-      el.grid.querySelectorAll('.type-option').forEach(function (b) {
-        b.style.display = !q || b.textContent.indexOf(q) >= 0 ? '' : 'none';
-      });
     });
     el.custom.addEventListener('input', function () {
       if (state.domain === 'other') {
@@ -279,9 +272,10 @@
   }
 
   function updateCheckout() {
-    var ready = !!(state.fileId && state.inspection && state.inspection.enoughToAnalyze);
+    var ready = !!(state.fileId && state.inspection && state.inspection.enoughToAnalyze && state.domain);
     el.checkout.disabled = !ready;
-    if (!state.fileId) el.note.textContent = 'ارفع ملفًا الأول. مش هيتخصم أي تحليل لو التحليل فشل بسبب خطأ في النظام.';
+    if (!state.domain) el.note.textContent = 'اختار نوع النشاط الأول، وبعدها ارفع الملف.';
+    else if (!state.fileId) el.note.textContent = 'ارفع ملفًا الأول. مش هيتخصم أي تحليل لو التحليل فشل بسبب خطأ في النظام.';
     else if (!state.inspection.enoughToAnalyze) el.note.textContent = 'الملف مش كافي للتحليل: مفيش أعمدة رقمية أو تاريخ. مش هيتخصم أي مبلغ.';
     else el.note.textContent = 'هيتم إنشاء طلب، وبعد تأكيد الدفع يبدأ التحليل. الملف الأصلي بيتحذف بعد 30 يومًا أو فور طلبك.';
     updateTotal();

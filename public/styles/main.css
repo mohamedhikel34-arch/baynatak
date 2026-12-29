@@ -547,3 +547,10 @@ details[open] > summary { color: var(--teal-700); }
   table.data td[data-label=""] { justify-content: flex-end; padding-top: .5rem; }
   table.data tbody tr:hover { background: #fff; }
 }
+
+/* اختيار نوع النشاط: شيبس واضحة، ضغطة واحدة */
+.type-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.type-chips .type-option { flex: 0 1 auto; border-radius: 999px; padding: .55rem 1rem; font-size: .92rem; }
+.type-chips .type-option.is-selected { background: var(--teal-700); border-color: var(--teal-700); color: #fff; box-shadow: 0 6px 16px -10px rgba(12,107,93,.8); }
+.type-chips .type-option.is-selected::before { content: "✓"; margin-inline-end: .35rem; font-weight: 700; }
+@media (max-width: 620px) { .type-chips { gap: .45rem; } .type-chips .type-option { font-size: .88rem; padding: .5rem .85rem; } }
