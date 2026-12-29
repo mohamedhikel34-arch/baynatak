@@ -554,3 +554,14 @@ details[open] > summary { color: var(--teal-700); }
 .type-chips .type-option.is-selected { background: var(--teal-700); border-color: var(--teal-700); color: #fff; box-shadow: 0 6px 16px -10px rgba(12,107,93,.8); }
 .type-chips .type-option.is-selected::before { content: "✓"; margin-inline-end: .35rem; font-weight: 700; }
 @media (max-width: 620px) { .type-chips { gap: .45rem; } .type-chips .type-option { font-size: .88rem; padding: .5rem .85rem; } }
+
+/* موبايل: تقليل الفراغات الرأسية بين الأقسام */
+@media (max-width: 620px) {
+  .section { padding: 2.25rem 0; }
+  .section--tight { padding: 1.5rem 0; }
+  .section h2 { margin-bottom: .35rem; }
+  .section > .wrap > .grid, .stack { gap: 1rem; }
+  .hero { padding-block: 1.75rem 1.5rem; }
+  .cta-band { padding: 2rem 0; }
+  .site-footer { padding-top: 2rem; }
+}

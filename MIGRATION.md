@@ -68,3 +68,12 @@
 - **متحقق على الرابط الحي:** تسجيل حساب (صف في profiles) → رفع xlsx (240 صف) → checkout → دفع تجريبي → الطلب completed → تقرير فيه 48,603.50 و405.03.
 - **حساب المالك:** أي إيميل في `OWNER_EMAILS` (افتراضيًا mohamedhikel34@gmail.com) بيبقى admin وغير محدود: مفيش دفع، مفيش سقف، ومفيش خصم من الرصيد.
 - **حدود معروفة:** الخدمة المجانية بتنام بعد ~١٥ دقيقة خمول (أول طلب بعدها ~٥٠ ثانية)، وحذف الملفات بعد ٣٠ يوم بيتم لما التطبيق يبقى صاحي.
+
+
+## استعادة كلمة المرور (٢٩ ديسمبر ٢٠٢٦)
+
+- المسار: `/forgot-password` → بريد Supabase المدمج → `/auth/callback` → `/reset-password`.
+- **لازم** `redirect_to` يتبعت كـquery param على `/auth/v1/recover`؛ لو جوه الـbody بيتجاهله Supabase ويرجع للـSite URL.
+- إعدادات Supabase: Site URL = https://baynatak.onrender.com، وRedirect URLs فيه `https://baynatak.onrender.com/auth/callback`.
+- **حد الإرسال المدمج: إيميلين في الساعة لكل مشروع** (الرابع رجّع `over_email_send_rate_limit: email rate limit exceeded`)، وفيه تهدئة ~٦٠ ثانية لنفس العنوان. للاستخدام الحقيقي لازم SMTP مخصص (Resend/Brevo مثلاً).
+- التسليم نفسه سريع: الإيميل وصل خلال ثانية من الطلب.

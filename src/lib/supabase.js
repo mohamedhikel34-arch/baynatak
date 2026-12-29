@@ -107,10 +107,12 @@ const auth = {
   },
   // إرسال إيميل استعادة كلمة المرور (بريد Supabase المدمج)
   async recover({ email, redirectTo }) {
-    const res = await fetch(base() + '/auth/v1/recover', {
+    // Supabase بيتجاهل redirect_to لو جوه الـbody — لازم يبقى query param
+    const qs = redirectTo ? `?redirect_to=${encodeURIComponent(redirectTo)}` : '';
+    const res = await fetch(base() + '/auth/v1/recover' + qs, {
       method: 'POST',
       headers: { apikey: config.supabase.anonKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, redirect_to: redirectTo }),
+      body: JSON.stringify({ email }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {

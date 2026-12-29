@@ -169,6 +169,15 @@ ${isAuth ? authHeader() : header(user, active)}
 ${body}
 </main>
 ${noFooter || isAuth ? '' : footer(settings, payStatus)}
+<script>
+// شبكة أمان: لو Supabase رجّع توكنات الاستعادة على أي صفحة، نكمّل من صفحة التأكيد
+(function () {
+  var h = location.hash || '';
+  if (h.indexOf('access_token=') > -1 && h.indexOf('type=recovery') > -1 && location.pathname !== '/auth/callback') {
+    location.replace('/auth/callback' + h);
+  }
+})();
+</script>
 <script src="/js/app.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`;
