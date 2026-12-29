@@ -4,37 +4,95 @@ const { pageShell } = require('./pages');
 const { price } = require('./marketing');
 
 function login({ user, settings, payStatus, next = '/upload', error = null, tab = 'login', values = {} }) {
+  const isSignup = tab === 'signup';
+  const fieldIcon = (name) => `<span class="field-icon">${icon(name, 18)}</span>`;
   const body = `
-<div class="auth-shell">
-  <div class="auth-card">
-    <div class="text-center" style="text-align:center;margin-bottom:1.25rem">
-      <h1 style="font-size:1.7rem;margin-bottom:.25rem">${tab === 'signup' ? 'إنشاء حساب' : 'تسجيل الدخول'}</h1>
-      <p class="muted" style="font-size:.93rem;margin:0">سجّل دخولك عشان ترفع ملفك وتشوف تقاريرك السابقة.</p>
+<section class="auth-page">
+  <div class="auth-panel">
+    <div class="auth-panel-inner">
+      <p class="auth-eyebrow">${isSignup ? 'حساب جديد' : 'تسجيل الدخول'}</p>
+      <h1 class="auth-title">${isSignup ? 'ابدأ تحليل بياناتك' : 'ادخل على حسابك'}</h1>
+      <p class="auth-sub">${isSignup ? 'دقيقة واحدة وتشوف أول تقرير من ملف Excel أو CSV بتاعك.' : 'كمّل من حيث ما وقفت، وكل تقاريرك محفوظة في مكان واحد.'}</p>
+
+      <nav class="tabs tabs--links" aria-label="تبديل بين الدخول وإنشاء حساب">
+        <a href="/login?tab=login" class="${!isSignup ? 'is-active' : ''}" data-auth-tab="login" ${!isSignup ? 'aria-current="page"' : ''}>تسجيل الدخول</a>
+        <a href="/login?tab=signup" class="${isSignup ? 'is-active' : ''}" data-auth-tab="signup" ${isSignup ? 'aria-current="page"' : ''}>حساب جديد</a>
+      </nav>
+
+      ${error ? `<div class="notice notice--danger" role="alert" style="margin-bottom:1.1rem">${icon('alert', 16)} <span>${escape(error)}</span></div>` : ''}
+
+      <form method="post" action="/login" id="loginForm" class="auth-form ${!isSignup ? '' : 'hidden'}" data-auth-form>
+        <input type="hidden" name="next" value="${escape(next)}">
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <div class="field-control">${fieldIcon('mail')}<input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" dir="ltr" required value="${escape(values.email || '')}"></div>
+        </div>
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <div class="field-control">${fieldIcon('lock')}<input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            <button class="field-reveal" type="button" data-reveal="password" aria-label="إظهار كلمة المرور">${icon('eye', 18)}</button>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--block btn--lg" type="submit" data-submit-label="دخول">دخول</button>
+      </form>
+
+      <form method="post" action="/signup" id="signupForm" class="auth-form ${isSignup ? '' : 'hidden'}" data-auth-form>
+        <input type="hidden" name="next" value="${escape(next)}">
+        <div class="field">
+          <label for="name2">الاسم</label>
+          <div class="field-control">${fieldIcon('users')}<input class="input" id="name2" name="name" autocomplete="name" placeholder="اسمك" required value="${escape(values.name || '')}"></div>
+        </div>
+        <div class="field">
+          <label for="email2">البريد الإلكتروني</label>
+          <div class="field-control">${fieldIcon('mail')}<input class="input" id="email2" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" dir="ltr" required value="${escape(values.email || '')}"></div>
+        </div>
+        <div class="field">
+          <label for="password2">كلمة المرور</label>
+          <div class="field-control">${fieldIcon('lock')}<input class="input" id="password2" name="password" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8" required data-pw-source>
+            <button class="field-reveal" type="button" data-reveal="password2" aria-label="إظهار كلمة المرور">${icon('eye', 18)}</button>
+          </div>
+          <ul class="pw-rules" data-pw-rules>
+            <li data-rule="len">8 أحرف على الأقل</li>
+            <li data-rule="num">فيه رقم</li>
+          </ul>
+        </div>
+        <button class="btn btn--primary btn--block btn--lg" type="submit" data-submit-label="إنشاء الحساب">إنشاء الحساب</button>
+        <p class="form-note">بإنشاء الحساب أنت موافق على <a href="/terms">الشروط</a> و<a href="/privacy">سياسة الخصوصية</a>.</p>
+      </form>
+
+      <ul class="auth-trust">
+        <li>${icon('lock', 16)}<span>كلمة المرور مشفّرة (scrypt)</span></li>
+        <li>${icon('clock', 16)}<span>الملفات تتحذف بعد ٣٠ يوم</span></li>
+        <li>${icon('shield', 16)}<span>بياناتك مش بتتشارك مع حد</span></li>
+      </ul>
+
+      ${settings.demoMode !== false ? `<div class="auth-demo">${icon('info', 15)}<span>للعرض والتجربة: <span class="mono" dir="ltr">demo@baynatak.local</span> / <span class="mono" dir="ltr">Demo!2345</span></span></div>` : ''}
     </div>
-    <div class="tabs" role="tablist">
-      <button type="button" class="${tab === 'login' ? 'is-active' : ''}" data-auth-tab="login" role="tab">تسجيل الدخول</button>
-      <button type="button" class="${tab === 'signup' ? 'is-active' : ''}" data-auth-tab="signup" role="tab">حساب جديد</button>
-    </div>
-    ${error ? `<div class="notice notice--danger" style="margin-bottom:1rem">${icon('alert', 16)} ${escape(error)}</div>` : ''}
-    <form method="post" action="/login" id="loginForm" class="${tab === 'login' ? '' : 'hidden'}">
-      <input type="hidden" name="next" value="${escape(next)}">
-      <div class="field"><label for="email">البريد الإلكتروني</label><input class="input" id="email" name="email" type="email" autocomplete="email" required value="${escape(values.email || '')}"></div>
-      <div class="field"><label for="password">كلمة المرور</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" required></div>
-      <button class="btn btn--primary btn--block" type="submit">دخول</button>
-      <p class="form-note">كلمة المرور بتتخزن مشفّرة (scrypt) ومش بتظهر لأي حد.</p>
-    </form>
-    <form method="post" action="/signup" id="signupForm" class="${tab === 'signup' ? '' : 'hidden'}">
-      <input type="hidden" name="next" value="${escape(next)}">
-      <div class="field"><label for="name2">الاسم</label><input class="input" id="name2" name="name" required value="${escape(values.name || '')}"></div>
-      <div class="field"><label for="email2">البريد الإلكتروني</label><input class="input" id="email2" name="email" type="email" autocomplete="email" required value="${escape(values.email || '')}"></div>
-      <div class="field"><label for="password2">كلمة المرور (8 أحرف على الأقل)</label><input class="input" id="password2" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
-      <button class="btn btn--primary btn--block" type="submit">إنشاء الحساب</button>
-      <p class="form-note">بإنشاء الحساب أنت موافق على <a href="/terms">الشروط</a> و<a href="/privacy">سياسة الخصوصية</a>.</p>
-    </form>
-    ${settings.demoMode !== false ? `<div class="notice notice--info" style="margin-top:1rem;font-size:.86rem">${icon('info', 16)} للعرض والتجربة: <span class="mono" dir="ltr">demo@baynatak.local</span> / <span class="mono" dir="ltr">Demo!2345</span></div>` : ''}
   </div>
-</div>`;
-  return layout({ title: 'تسجيل الدخول', user, active: 'login', body, settings, payStatus, scripts: ['/js/app.js'] });
+
+  <aside class="auth-aside" aria-hidden="true">
+    <div class="auth-aside-inner">
+      <div class="auth-aside-top">
+        <span class="auth-aside-pill">${icon('spark', 15)} تحليل في دقايق</span>
+        <h2>من ملف إكسل فوضوي…<br>للوحة مؤشرات تقرّر بيها.</h2>
+        <p>ارفع ملفك، نراجع الأعمدة معاك، وبعد الدفع يطلع تقرير فيه الأرقام والملاحظات والتوصيات.</p>
+      </div>
+      <ul class="auth-points">
+        <li><span class="auth-point-icon">${icon('upload', 18)}</span><div><strong>ارفع الملف زي ما هو</strong><span>Excel أو CSV — من غير أي تعديل</span></div></li>
+        <li><span class="auth-point-icon">${icon('check', 18)}</span><div><strong>راجع الأعمدة قبل الدفع</strong><span>إحنا بنقترح الربط وأنت بتأكده</span></div></li>
+        <li><span class="auth-point-icon">${icon('chart', 18)}</span><div><strong>تقرير جاهز للمشاركة</strong><span>مؤشرات + ملاحظات + توصيات</span></div></li>
+      </ul>
+      <div class="auth-preview">
+        <div class="auth-preview-head"><span>لوحة المؤشرات</span><span class="auth-preview-dot"></span></div>
+        <div class="auth-bars">
+          <span style="height:38%"></span><span style="height:62%"></span><span style="height:47%"></span><span style="height:80%"></span><span style="height:58%"></span><span style="height:92%"></span><span style="height:70%"></span>
+        </div>
+        <div class="auth-preview-foot"><span>الإيراد</span><span>الطلبات</span><span>متوسط الطلب</span></div>
+      </div>
+    </div>
+  </aside>
+</section>`;
+  return layout({ title: isSignup ? 'إنشاء حساب' : 'تسجيل الدخول', user, active: 'login', body, settings, payStatus, scripts: ['/js/app.js'] });
 }
 
 function upload({ user, settings, payStatus, businessTypes, plan = 'single', entitlement }) {
@@ -237,19 +295,26 @@ function account({ user, settings, payStatus, orders, reports, entitlement }) {
       <td class="num">${price(o.amount)} ${escape(o.currency)}</td>
     </tr>`).join('');
   const body = `
-<section class="section--tight" style="background:#fff;border-bottom:1px solid var(--line-2)">
-  <div class="wrap row-between">
-    <div><span class="badge">حسابي</span><h1 style="font-size:1.8rem;margin:.6rem 0 .2rem">أهلًا ${escape(user.name)}</h1><p class="muted" style="margin:0">${escape(user.email)}</p></div>
-    <div class="row"><a class="btn btn--primary" href="/upload">رفع ملف جديد</a><a class="btn btn--ghost" href="/logout">خروج</a></div>
+<section class="account-hero">
+  <div class="wrap account-hero-inner">
+    <div class="account-hero-text">
+      <span class="account-hero-pill">${icon('spark', 15)} حسابي</span>
+      <h1>أهلًا ${escape(user.name)}</h1>
+      <p>${escape(user.email)} · باقة <strong>${escape(entitlement.planLabel)}</strong></p>
+    </div>
+    <div class="account-hero-actions">
+      <a class="btn btn--primary" href="/upload">${icon('upload', 17)} رفع ملف جديد</a>
+      <a class="btn btn--ghost" href="/logout">خروج</a>
+    </div>
   </div>
 </section>
 <section class="section--tight">
   <div class="wrap stack">
     <div class="stat-row">
-      <div class="kpi"><p class="kpi-label">الباقة الحالية</p><div class="kpi-value" style="font-size:1.25rem">${escape(entitlement.planLabel)}</div><div class="kpi-foot">${entitlement.expiresAt ? 'تنتهي ' + escape(entitlement.expiresAt.slice(0, 10)) : 'بدون تاريخ انتهاء'}</div></div>
-      <div class="kpi"><p class="kpi-label">التحليلات المتاحة</p><div class="kpi-value">${entitlement.remaining}</div><div class="kpi-foot">${entitlement.type === 'subscription' ? `${entitlement.used} من ${entitlement.limit} مستخدم` : 'تحليل ملف واحد'}</div></div>
-      <div class="kpi"><p class="kpi-label">التقارير</p><div class="kpi-value">${reports.length}</div><div class="kpi-foot">محفوظة في حسابك</div></div>
-      <div class="kpi"><p class="kpi-label">الطلبات</p><div class="kpi-value">${orders.length}</div><div class="kpi-foot">آخر ${Math.min(8, orders.length)} معروضين</div></div>
+      <div class="kpi kpi--icon"><span class="kpi-icon">${icon('spark', 18)}</span><p class="kpi-label">الباقة الحالية</p><div class="kpi-value" style="font-size:1.25rem">${escape(entitlement.planLabel)}</div><div class="kpi-foot">${entitlement.expiresAt ? 'تنتهي ' + escape(entitlement.expiresAt.slice(0, 10)) : 'بدون تاريخ انتهاء'}</div></div>
+      <div class="kpi kpi--icon"><span class="kpi-icon">${icon('chart', 18)}</span><p class="kpi-label">التحليلات المتاحة</p><div class="kpi-value">${entitlement.remaining}</div><div class="kpi-foot">${entitlement.type === 'subscription' ? `${entitlement.used} من ${entitlement.limit} مستخدم` : 'تحليل ملف واحد'}</div></div>
+      <div class="kpi kpi--icon"><span class="kpi-icon">${icon('file', 18)}</span><p class="kpi-label">التقارير</p><div class="kpi-value">${reports.length}</div><div class="kpi-foot">محفوظة في حسابك</div></div>
+      <div class="kpi kpi--icon"><span class="kpi-icon">${icon('clock', 18)}</span><p class="kpi-label">الطلبات</p><div class="kpi-value">${orders.length}</div><div class="kpi-foot">آخر ${Math.min(8, orders.length)} معروضين</div></div>
     </div>
     <div class="card">
       <div class="row-between" style="margin-bottom:.75rem"><h3 style="margin:0">تقاريري</h3><a class="btn btn--sm btn--ghost" href="/upload">تحليل جديد</a></div>

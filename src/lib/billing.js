@@ -20,7 +20,17 @@ function userPlan(user) {
   return null;
 }
 
+function isOwner(user) {
+  const email = String((user && user.email) || '').trim().toLowerCase();
+  const owners = (require('../config').ownerEmails || []);
+  return !!(user && (user.isAdmin || owners.includes(email)));
+}
+
 function entitlement(user) {
+  if (isOwner(user)) {
+    // حساب المالك: غير محدود — مفيش دفع ومفيش سقف
+    return { type: 'owner', planId: 'owner', planLabel: 'مالك — غير محدود', remaining: '∞', used: 0, limit: null, expiresAt: null, allowed: true, unlimited: true, reason: null };
+  }
   const sub = user.subscription || { credits: 0 };
   const now = Date.now();
   const activeSub = sub.plan && sub.expiresAt && new Date(sub.expiresAt).getTime() > now ? plan(sub.plan) : null;
@@ -61,6 +71,8 @@ function assertCanAnalyze(user) {
 
 /** يسحب استحقاقًا واحدًا ويحتفظ برقم العملية لإرجاعه لو فشل التحليل */
 function consume(userId, orderId) {
+  const u = store.load().users.find((x) => x.id === userId);
+  if (isOwner(u)) return { type: 'owner' };
   return store.update((d) => {
     const u = d.users.find((x) => x.id === userId);
     if (!u) throw new HttpError(404, 'الحساب غير موجود.');
@@ -79,6 +91,8 @@ function consume(userId, orderId) {
 }
 
 function refund(userId, order) {
+  const u2 = store.load().users.find((x) => x.id === userId);
+  if (isOwner(u2)) return { type: 'owner' };
   return store.update((d) => {
     const u = d.users.find((x) => x.id === userId);
     if (!u) return;
@@ -134,4 +148,5 @@ function planSummary() {
   };
 }
 
-module.exports = { plans, plan, planSummary, entitlement, userPlan, assertCanAnalyze, consume, refund, addSingleCredit, activateSubscription };
+module.exports = {
+  isOwner, plans, plan, planSummary, entitlement, userPlan, assertCanAnalyze, consume, refund, addSingleCredit, activateSubscription };

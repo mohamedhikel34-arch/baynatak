@@ -28,6 +28,9 @@ const ICONS = {
   filter: '<path d="M3 5h18l-7 8v6l-4 2v-8Z"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3.2 3.9"/><path d="M6.4 7.6A17.4 17.4 0 0 0 2.5 12S6 18 12 18a9.4 9.4 0 0 0 3.6-.7"/><path d="M9.9 10a3 3 0 0 0 4.2 4.2"/>',
 };
 
 function icon(name, size = 18, cls = '') {
@@ -126,8 +129,25 @@ function footer(settings, payStatus) {
 </footer>`;
 }
 
+function authHeader() {
+  return `<header class="site-header site-header--auth">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="بياناتك — الصفحة الرئيسية">
+      ${brandMark(36)}
+      <span class="brand-text"><span class="brand-name">بياناتك</span></span>
+    </a>
+    <nav class="nav-links" aria-label="التنقل">
+      <a href="/pricing">الأسعار</a>
+      <a href="/example">مثال التقرير</a>
+      <a class="btn btn--ghost btn--sm" href="/">الرئيسية</a>
+    </nav>
+  </div>
+</header>`;
+}
+
 function layout({ title, description = '', user = null, active = '', body = '', scripts = [], bodyClass = '', settings = {}, payStatus = null, noFooter = false }) {
   const fullTitle = title ? `${title} · بياناتك` : 'بياناتك — افهم أرقامك. قرّر بثقة.';
+  const isAuth = active === 'login' && !user;
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -141,15 +161,15 @@ function layout({ title, description = '', user = null, active = '', body = '', 
 <meta name="bn-max-file-mb" content="${Number(settings.maxFileMb) || 20}">
 ${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
 </head>
-<body class="${escape(bodyClass)}">
-${header(user, active)}
+<body class="${escape(bodyClass)}${isAuth ? ' page-auth' : ''}">
+${isAuth ? authHeader() : header(user, active)}
 <main id="main">
 ${body}
 </main>
-${noFooter ? '' : footer(settings, payStatus)}
+${noFooter || isAuth ? '' : footer(settings, payStatus)}
 <script src="/js/app.js" defer></script>
 </body>
 </html>`;
 }
 
-module.exports = { layout, escape, icon, brandMark, header, footer, NAV };
+module.exports = { layout, escape, icon, brandMark, header, authHeader, footer, NAV };

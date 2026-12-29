@@ -88,8 +88,13 @@ function findUserByEmail(email) {
   return store.load().users.find((u) => u.email === e) || null;
 }
 
+function isOwnerEmail(email) {
+  return (config.ownerEmails || []).includes(String(email || '').trim().toLowerCase());
+}
+
 function createUser({ name, email, password, isAdmin = false }) {
   const clean = String(email || '').trim().toLowerCase();
+  if (isOwnerEmail(clean)) isAdmin = true;
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean)) throw new HttpError(400, 'اكتب بريدًا إلكترونيًا صحيحًا.');
   if (String(password || '').length < 8) throw new HttpError(400, 'كلمة المرور لازم 8 أحرف على الأقل.');
   if (findUserByEmail(clean)) throw new HttpError(409, 'البريد مسجّل بالفعل. جرّب تسجيل الدخول.');
@@ -126,20 +131,7 @@ function ensureSeedUsers() {
   }
 }
 
-module.exports = {
-  COOKIE,
-  hashPassword,
-  verifyPassword,
-  publicUser,
-  createSession,
-  destroySession,
-  currentUser,
-  requireUser,
-  requireAdmin,
-  findUserByEmail,
-  createUser,
-  ensureSeedUsers,
-};
+
 
 /* ================= وضع Supabase ================= */
 function supabaseMode() {
@@ -190,6 +182,13 @@ async function signUp({ name, email, password }) {
     if (/already|registered|exists/i.test(msg)) throw new HttpError(409, 'البريد مسجّل بالفعل. جرّب تسجيل الدخول.');
     throw new HttpError(400, msg || 'تعذّر إنشاء الحساب.');
   }
+  if (isOwnerEmail(clean) && sb && sb.rest) {
+    // حساب المالك لازم يبقى مدير في القاعدة كذلك
+    try {
+      const rows = await sb.rest.select('profiles', { filters: { email: clean }, limit: 1 });
+      if (rows.length && !rows[0].is_admin) await sb.rest.update('profiles', { id: rows[0].id }, { is_admin: true });
+    } catch (_e) { /* مش حرج: الصلاحية بتتحسب من الإيميل كذلك */ }
+  }
   return signIn(clean, password);
 }
 
@@ -226,6 +225,7 @@ function clearSupabaseCookies(res) {
 }
 
 module.exports = {
+  isOwnerEmail,
   COOKIE,
   hashPassword,
   verifyPassword,

@@ -202,9 +202,17 @@ async function main() {
   // صفحة الدخول (قبل تسجيل الدخول)
   await navigate('/login');
   await add('10-login-1440');
+  await navigate("/login?tab=signup", 500);
+  await sleep(300);
+  await add('10b-signup-1440');
+  await clickSel('[data-auth-tab="login"]');
+  await sleep(200);
 
   // تسجيل الدخول كحساب تجريبي
   console.log('  demo login ->', await loginAs('demo@baynatak.local', 'Demo!2345', '/upload'));
+
+  await navigate('/account', 700);
+  await add('13-account-1440');
 
   const simple = [
     ['01-home-1440', '/'],
@@ -277,9 +285,14 @@ async function main() {
 
   await navigate('/login', 900);
   await add('10-login-390');
+  await navigate("/login?tab=signup", 500);
+  await sleep(300);
+  await add('10b-signup-390');
 
   // رفع جديد للموبايل (نفس التدفق)
   await loginAs('demo@baynatak.local', 'Demo!2345', '/upload');
+  await navigate('/account', 700);
+  await add('13-account-390');
   await navigate('/upload', 900);
   await clickSel('.type-option[data-type="supermarket"]');
   await setFile('#fileInput', FIXTURE);

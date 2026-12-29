@@ -83,7 +83,10 @@ get('/example', async (req, res, params, ctx) => {
 
 get('/login', (req, res, params, ctx) => {
   if (ctx.user) return redirect(res, '/account');
-  sendHtml(res, 200, views.login({ ...ctx, next: params.next || '/upload' }));
+  const q = new URL(req.url, 'http://local');
+  const tab = q.searchParams.get('tab') === 'signup' ? 'signup' : 'login';
+  const next = q.searchParams.get('next') || '/upload';
+  sendHtml(res, 200, views.login({ ...ctx, next, tab }));
 });
 
 get('/logout', (req, res) => {

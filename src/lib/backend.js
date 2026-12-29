@@ -281,6 +281,7 @@ async function activateSubscription(userId, planId) {
 }
 
 async function consumeEntitlement(user, orderId) {
+  if (billing.isOwner(user)) return { type: 'owner' }; // المالك مايتخصمش منه
   if (!isSb()) return billing.consume(user.id, orderId);
   const sub = user.subscription || {};
   if (sub.subscriptionId) {
@@ -300,6 +301,7 @@ async function consumeEntitlement(user, orderId) {
 }
 
 async function refundEntitlement(user, order) {
+  if (billing.isOwner(user)) return { type: 'owner' };
   if (!isSb()) return billing.refund(user.id, order);
   const active = await sb.rest.select('subscriptions', { filters: { user_id: user.id, status: 'active' }, limit: 1 });
   if (!active.length) return;

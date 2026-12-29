@@ -55,6 +55,11 @@ const config = {
   // local | supabase — التبديل بيتم بمتغير بيئة، والوضع المحلي يفضل هو الافتراضي
   dataBackend: (env.DATA_BACKEND || 'local').toLowerCase(),
   adminEmail: env.ADMIN_EMAIL || '',
+  // إيميلات المالك: حساب غير محدود (بدون دفع وبدون سقف) — من متغير بيئة أو الإيميل الافتراضي
+  ownerEmails: (env.OWNER_EMAILS || 'mohamedhikel34@gmail.com')
+    .split(',')
+    .map((x) => x.trim().toLowerCase())
+    .filter(Boolean),
   adminPassword: env.ADMIN_PASSWORD || '',
   demoMode: bool(env.DEMO_MODE, true),
   contactEmail: env.CONTACT_EMAIL || '',
