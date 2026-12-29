@@ -157,8 +157,14 @@ async function listOrders(userId) {
 /* ---------- التقارير ---------- */
 async function createReport(report) {
   if (!isSb()) {
-    store.update((d) => d.reports.unshift(report));
-    return report;
+    // لازم id — من غيره الطلب مايقدرش يشاور على التقرير
+    const rec = {
+      ...report,
+      id: report.id || store.uid('rep'),
+      analyzedAt: report.analyzedAt || new Date().toISOString(),
+    };
+    store.update((d) => d.reports.unshift(rec));
+    return rec;
   }
   const row = {
     order_id: report.orderId,
