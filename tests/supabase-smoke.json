@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-29T04:34:23.315Z",
+  "results": [
+    {
+      "name": "قراءة site_settings بمفتاح الخدمة",
+      "ok": true,
+      "detail": "maxFileMb=15"
+    },
+    {
+      "name": "إنشاء مستخدم في Auth",
+      "ok": true,
+      "detail": "id=e03c7515…"
+    },
+    {
+      "name": "trigger أنشأ صف البروفايل",
+      "ok": true,
+      "detail": "email=smoke+1798518856773@baynatak.test"
+    },
+    {
+      "name": "تسجيل الدخول بكلمة المرور",
+      "ok": true,
+      "detail": "token=eyJhbGciOiJF…"
+    },
+    {
+      "name": "RLS: المستخدم يقرأ صفّه بتوكنه",
+      "ok": true,
+      "detail": "rows=1"
+    },
+    {
+      "name": "إنشاء طلب في الجدول",
+      "ok": true,
+      "detail": "amount=420 EGP"
+    },
+    {
+      "name": "تحديث حالة الطلب + updated_at تلقائي",
+      "ok": true,
+      "detail": "updated_at=2026-12-29T04:34:20"
+    },
+    {
+      "name": "رفع ملف إلى Storage (bucket خاص)",
+      "ok": true,
+      "detail": "<uid>/smoke-1798518856773.csv"
+    },
+    {
+      "name": "تنزيل الملف برابط موقّع",
+      "ok": true,
+      "detail": "bytes=20"
+    },
+    {
+      "name": "anon لا يقرأ الطلبات",
+      "ok": true,
+      "detail": "status=401"
+    },
+    {
+      "name": "مستخدم آخر لا يرى طلب غيره",
+      "ok": true,
+      "detail": "rows=0"
+    },
+    {
+      "name": "تنظيف بيانات الاختبار",
+      "ok": true,
+      "detail": "user + order + file اتحذفوا"
+    }
+  ]
+}

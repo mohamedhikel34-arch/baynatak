@@ -1,0 +1,41 @@
+{
+  "01-sales-clean.xlsx": {
+    "rows": 240,
+    "revenue": 48603.5,
+    "quantity": 1106,
+    "orders": 120,
+    "duplicates": 0,
+    "topProduct": "زيت عافية 1 لتر",
+    "topProductRevenue": 14444,
+    "months": 3
+  },
+  "02-mixed-headers.csv": {
+    "rows": 80,
+    "revenue": 11650.25,
+    "quantity": 235,
+    "duplicates": 3,
+    "topProduct": "جبنة رومي 250 جم"
+  },
+  "03-missing-values.xlsx": {
+    "rows": 120,
+    "revenue": 15294
+  },
+  "04-duplicates.xlsx": {
+    "rows": 110,
+    "uniqueRows": 96,
+    "duplicates": 14,
+    "revenue": 12183.25,
+    "revenueExcludeDup": 10508.25
+  },
+  "05-unclear-dates.xlsx": {
+    "rows": 60,
+    "ambiguousAtLeast": 1,
+    "invalidAtLeast": 1,
+    "revenue": 7801.25,
+    "duplicates": 2
+  },
+  "06-insufficient.xlsx": {
+    "rows": 5,
+    "revenue": null
+  }
+}

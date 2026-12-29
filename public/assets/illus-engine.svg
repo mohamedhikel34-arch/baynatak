@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" role="img" aria-label="محرك حسابي">
+  <rect x="14" y="20" width="92" height="54" rx="10" fill="#FFFFFF" stroke="#D9E5E9"/>
+  <rect x="26" y="52" width="10" height="12" rx="3" fill="#BFDDD7"/>
+  <rect x="42" y="44" width="10" height="20" rx="3" fill="#7FC4B6"/>
+  <rect x="58" y="36" width="10" height="28" rx="3" fill="#14917E"/>
+  <rect x="74" y="30" width="10" height="34" rx="3" fill="#0C6B5D"/>
+  <path d="M26 38h24l12-8h22" fill="none" stroke="#0C6B5D" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" opacity=".55"/>
+  <circle cx="84" cy="30" r="3.4" fill="#0C6B5D"/>
+</svg>

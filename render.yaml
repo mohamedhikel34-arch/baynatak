@@ -1,0 +1,35 @@
+# بياناتك — Blueprint لنشر نسخة العرض على Render (Free instance)
+# الاستخدام: Render Dashboard → New → Blueprint → اختر المستودع → Apply
+services:
+  - type: web
+    name: baynatak
+    runtime: docker
+    plan: free
+    region: frankfurt          # أقرب منطقة لمصر
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /app/data          # مؤقت على الخطة المجانية — يُفقد مع كل نشر
+      - key: PAYMENT_MODE
+        value: mock
+      - key: DATA_BACKEND
+        value: supabase             # البيانات في Supabase (Postgres + Storage) — مش على قرص Render
+      - key: SUPABASE_URL
+        value: https://kcmavuecksxgrlmkpycn.supabase.co
+      - key: SUPABASE_ANON_KEY
+        sync: false                 # مفتاح publishable — يتكتب في لوحة Render
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false                 # سر — يتكتب في لوحة Render فقط
+      - key: DEMO_MODE
+        value: "1"
+      - key: SITE_PASSWORD        # كلمة مرور الموقع كله (تتولد تلقائيًا، شوفها في Environment)
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false               # اكتب بريدك في لوحة Render
+      - key: ADMIN_PASSWORD
+        generateValue: true       # تتولد تلقائيًا — انسخها من Environment

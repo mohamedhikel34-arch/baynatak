@@ -1,0 +1,320 @@
+{
+  "results": {
+    "01-sales-clean.xlsx": {
+      "rows": 240,
+      "usedRows": 240,
+      "revenue": 48603.5,
+      "revenueSource": "value",
+      "quantity": 1106,
+      "ops": 120,
+      "opsBasis": "order",
+      "duplicates": 0,
+      "ambiguousDates": 0,
+      "invalidDateRows": 0,
+      "topProduct": "زيت عافية 1 لتر",
+      "topProductRevenue": 14444,
+      "mapping": {
+        "order": "رقم الطلب",
+        "date": "التاريخ",
+        "value": "الإجمالي",
+        "quantity": "الكمية",
+        "price": "سعر الوحدة",
+        "product": "المنتج",
+        "category": "الفئة",
+        "expense": null
+      },
+      "dateRange": {
+        "from": "2026-10-01",
+        "to": "2026-12-20",
+        "days": 81,
+        "months": 3
+      },
+      "revenueDated": 48603.5,
+      "findings": [
+        "إجمالي القيمة المحسوبة",
+        "أعلى منتج بالقيمة",
+        "تركيز الفئات",
+        "مقارنة شهرين متتاليين",
+        "أعلى يوم",
+        "متوسط قيمة الطلب"
+      ],
+      "warnings": [
+        "الشهر الأخير غير مكتمل"
+      ],
+      "months": 3,
+      "kpiAvailable": [
+        "إجمالي المبيعات",
+        "إجمالي الكميات المبيعة",
+        "الأكثر بيعًا (منتج وفئة)",
+        "المبيعات حسب اليوم والشهر",
+        "متوسط قيمة البند"
+      ],
+      "kpiMissing": []
+    },
+    "02-mixed-headers.csv": {
+      "rows": 80,
+      "usedRows": 80,
+      "revenue": 11650.25,
+      "revenueSource": "value",
+      "quantity": 235,
+      "ops": 80,
+      "opsBasis": "row",
+      "duplicates": 3,
+      "ambiguousDates": 0,
+      "invalidDateRows": 0,
+      "topProduct": "جبنة رومي 250 جم",
+      "topProductRevenue": 4275,
+      "mapping": {
+        "order": null,
+        "date": "Date",
+        "value": "Total",
+        "quantity": "Qty",
+        "price": "Unit Price",
+        "product": "Product",
+        "category": "Category",
+        "expense": null
+      },
+      "dateRange": {
+        "from": "2026-11-01",
+        "to": "2026-12-10",
+        "days": 40,
+        "months": 2
+      },
+      "revenueDated": 11650.25,
+      "findings": [
+        "إجمالي القيمة المحسوبة",
+        "أعلى منتج بالقيمة",
+        "تركيز الفئات",
+        "مقارنة شهرين متتاليين",
+        "أعلى يوم",
+        "الكمية لا تساوي القيمة",
+        "متوسط قيمة البند"
+      ],
+      "warnings": [
+        "صفوف مكررة: 3",
+        "الشهر الأخير غير مكتمل",
+        "الصفوف ليست بالضرورة طلبات"
+      ],
+      "months": 2,
+      "kpiAvailable": [
+        "إجمالي المبيعات",
+        "إجمالي الكميات المبيعة",
+        "الأكثر بيعًا (منتج وفئة)",
+        "المبيعات حسب اليوم والشهر",
+        "متوسط قيمة البند"
+      ],
+      "kpiMissing": []
+    },
+    "03-missing-values.xlsx": {
+      "rows": 120,
+      "usedRows": 120,
+      "revenue": 15294,
+      "revenueSource": "value",
+      "quantity": 344,
+      "ops": 120,
+      "opsBasis": "order",
+      "duplicates": 0,
+      "ambiguousDates": 0,
+      "invalidDateRows": 0,
+      "topProduct": "زيت عافية 1 لتر",
+      "topProductRevenue": 4710,
+      "mapping": {
+        "order": "رقم الفاتورة",
+        "date": "تاريخ الفاتورة",
+        "value": "المبلغ",
+        "quantity": "الكمية",
+        "price": "السعر",
+        "product": "الصنف",
+        "category": "الفئة",
+        "expense": null
+      },
+      "dateRange": {
+        "from": "2026-09-02",
+        "to": "2026-10-30",
+        "days": 59,
+        "months": 2
+      },
+      "revenueDated": 13993.5,
+      "findings": [
+        "إجمالي القيمة المحسوبة",
+        "أعلى منتج بالقيمة",
+        "تركيز الفئات",
+        "مقارنة شهرين متتاليين",
+        "أعلى يوم",
+        "الكمية لا تساوي القيمة",
+        "متوسط قيمة الطلب"
+      ],
+      "warnings": [
+        "قيم ناقصة في «تاريخ الفاتورة»: 7",
+        "قيم ناقصة في «المبلغ»: 12",
+        "قيم ناقصة في «الكمية»: 15",
+        "قيم غير رقمية في عمود القيمة: 12"
+      ],
+      "months": 2,
+      "kpiAvailable": [
+        "إجمالي المبيعات",
+        "إجمالي الكميات المبيعة",
+        "الأكثر بيعًا (منتج وفئة)",
+        "المبيعات حسب اليوم والشهر",
+        "متوسط قيمة البند"
+      ],
+      "kpiMissing": []
+    },
+    "04-duplicates.xlsx": {
+      "rows": 110,
+      "usedRows": 110,
+      "revenue": 12183.25,
+      "revenueSource": "value",
+      "quantity": 253,
+      "ops": 110,
+      "opsBasis": "row",
+      "duplicates": 14,
+      "ambiguousDates": 0,
+      "invalidDateRows": 0,
+      "topProduct": "زيت عافية 1 لتر",
+      "topProductRevenue": 4867,
+      "mapping": {
+        "order": null,
+        "date": "التاريخ",
+        "value": "الإجمالي",
+        "quantity": "الكمية",
+        "price": "السعر",
+        "product": "المنتج",
+        "category": "الفئة",
+        "expense": null
+      },
+      "dateRange": {
+        "from": "2026-10-06",
+        "to": "2026-11-23",
+        "days": 49,
+        "months": 2
+      },
+      "revenueDated": 12183.25,
+      "findings": [
+        "إجمالي القيمة المحسوبة",
+        "أعلى منتج بالقيمة",
+        "تركيز الفئات",
+        "مقارنة شهرين متتاليين",
+        "أعلى يوم",
+        "متوسط قيمة البند"
+      ],
+      "warnings": [
+        "صفوف مكررة: 14",
+        "الشهر الأخير غير مكتمل",
+        "الصفوف ليست بالضرورة طلبات"
+      ],
+      "months": 2,
+      "kpiAvailable": [
+        "إجمالي المبيعات",
+        "إجمالي الكميات المبيعة",
+        "الأكثر بيعًا (منتج وفئة)",
+        "المبيعات حسب اليوم والشهر",
+        "متوسط قيمة البند"
+      ],
+      "kpiMissing": [],
+      "revenueExcludeDuplicates": 10508.25
+    },
+    "05-unclear-dates.xlsx": {
+      "rows": 60,
+      "usedRows": 60,
+      "revenue": 7801.25,
+      "revenueSource": "value",
+      "quantity": 177,
+      "ops": 60,
+      "opsBasis": "row",
+      "duplicates": 2,
+      "ambiguousDates": 10,
+      "invalidDateRows": 8,
+      "topProduct": "زيت عافية 1 لتر",
+      "topProductRevenue": 2433.5,
+      "mapping": {
+        "order": null,
+        "date": "التاريخ",
+        "value": "الإجمالي",
+        "quantity": "الكمية",
+        "price": "السعر",
+        "product": "المنتج",
+        "category": "الفئة",
+        "expense": null
+      },
+      "dateRange": {
+        "from": "2026-03-02",
+        "to": "2026-04-14",
+        "days": 44,
+        "months": 2
+      },
+      "revenueDated": 6533.5,
+      "findings": [
+        "إجمالي القيمة المحسوبة",
+        "أعلى منتج بالقيمة",
+        "تركيز الفئات",
+        "مقارنة شهرين متتاليين",
+        "أعلى يوم",
+        "الكمية لا تساوي القيمة",
+        "متوسط قيمة البند"
+      ],
+      "warnings": [
+        "صفوف مكررة: 2",
+        "تواريخ غير مفهومة: 8",
+        "تواريخ بصيغة قابلة للتبديل: 10",
+        "الشهر الأخير غير مكتمل",
+        "الصفوف ليست بالضرورة طلبات"
+      ],
+      "months": 2,
+      "kpiAvailable": [
+        "إجمالي المبيعات",
+        "إجمالي الكميات المبيعة",
+        "الأكثر بيعًا (منتج وفئة)",
+        "المبيعات حسب اليوم والشهر",
+        "متوسط قيمة البند"
+      ],
+      "kpiMissing": []
+    },
+    "06-insufficient.xlsx": {
+      "rows": 5,
+      "usedRows": 5,
+      "revenue": null,
+      "revenueSource": null,
+      "quantity": null,
+      "ops": 5,
+      "opsBasis": "row",
+      "duplicates": 0,
+      "ambiguousDates": 0,
+      "invalidDateRows": 0,
+      "topProduct": null,
+      "topProductRevenue": null,
+      "mapping": {
+        "order": null,
+        "date": null,
+        "value": null,
+        "quantity": null,
+        "price": null,
+        "product": null,
+        "category": "ملاحظة",
+        "expense": null
+      },
+      "dateRange": null,
+      "revenueDated": null,
+      "findings": [
+        "لا توجد مؤشرات كافية"
+      ],
+      "warnings": [
+        "لا يوجد عمود تاريخ",
+        "لا يمكن حساب إجمالي المبيعات",
+        "عدد الصفوف قليل: 5",
+        "الصفوف ليست بالضرورة طلبات"
+      ],
+      "months": 0,
+      "kpiAvailable": [],
+      "kpiMissing": [
+        "إجمالي القيم أو المبيعات",
+        "إجمالي الكميات",
+        "الأعلى تكرارًا أو قيمة",
+        "التغيّر حسب الفترة"
+      ]
+    }
+  },
+  "pass": 113,
+  "fail": 0,
+  "failures": []
+}

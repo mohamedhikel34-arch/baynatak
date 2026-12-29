@@ -1,0 +1,23 @@
+{
+  "name": "baynatak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "بياناتك — منصة عربية لتحليل ملفات Excel/CSV وتحويلها إلى لوحة معلومات وتقرير واضح",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "build": "node dev/build.js",
+    "test": "node tests/run-tests.js",
+    "fixtures": "node tests/make-fixtures.js",
+    "shots": "node dev/shoot.js",
+    "smoke:supabase": "node dev/supabase-smoke.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "csv-parse": "^5.5.6",
+    "exceljs": "^4.4.0"
+  }
+}
