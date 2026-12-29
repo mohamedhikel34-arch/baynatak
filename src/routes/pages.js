@@ -53,7 +53,7 @@ function requirePageUser(req, nextPath) {
 
 function logAccess(userId, action, target) {
   if (config.supabaseBackend) { sbStore.access.log(userId, action, target); return; }
-  logAccess(userId, action, target);
+  store.logAccess(userId, action, target);
 }
 
 function parseForm(buf) {
