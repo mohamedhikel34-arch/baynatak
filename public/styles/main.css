@@ -503,3 +503,47 @@ details[open] > summary { color: var(--teal-700); }
   .account-hero-actions { width: 100%; }
   .account-hero-actions .btn { flex: 1; justify-content: center; }
 }
+
+/* جداول على الموبايل: كل صف يبقى بطاقة صغيرة بدل جدول بيتقطع */
+@media (max-width: 620px) {
+  .table-wrap { border: 0; background: transparent; overflow: visible; }
+  table.data, table.data tbody, table.data tr, table.data td { display: block; width: 100%; }
+  table.data thead { display: none; }
+  table.data tr {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: .5rem .8rem;
+    margin-bottom: .6rem;
+  }
+  table.data tr:last-child { margin-bottom: 0; }
+  table.data td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .75rem;
+    border: 0;
+    padding: .28rem 0;
+    font-size: .87rem;
+    text-align: end;
+  }
+  table.data td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 600;
+    flex: 0 0 auto;
+    text-align: start;
+  }
+  table.data td[data-label=""]::before { content: none; }
+  table.data td > a,
+  table.data td .hint {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 62vw;
+  }
+  table.data td[data-label=""] { justify-content: flex-end; padding-top: .5rem; }
+  table.data tbody tr:hover { background: #fff; }
+}

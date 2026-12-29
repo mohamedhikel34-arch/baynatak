@@ -45,7 +45,11 @@ post('/api/inspect', async (req, res, params, ctx) => {
   } catch (e) {
     const code = e.code || 'INSPECT_FAILED';
     store.logEvent('inspect_failed', { code });
-    throw new HttpError(422, e.message || 'تعذّر قراءة الملف.', code);
+    // رسالة عربية دائمًا — مفيش تفاصيل تقنية للمستخدم
+    const friendly = /[\u0600-\u06FF]/.test(String(e.message || ''))
+      ? e.message
+      : 'الملف مش مقروء. جرّب تحفظه بصيغة XLSX أو CSV تاني وارفعه.';
+    throw new HttpError(422, friendly, code);
   }
 
   const rec = await backend.saveFile(buffer, { userId: user.id, filename, mime: req.headers['content-type'] });

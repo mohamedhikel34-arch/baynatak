@@ -110,6 +110,45 @@ function close(a, b, tol = 0.02) {
     check('نوع غير مدعوم يرجّع خطأ واضح', /غير مدعوم|صفوف|بيانات/.test(e.message), e.message);
   }
 
+  /* ===== الصيغ الثلاث + الملفات التالفة: رسالة عربية دائمًا ===== */
+  const ARABIC = /[\u0600-\u06FF]/;
+  // xlsx
+  try {
+    const info = await inspect(fs.readFileSync(path.join(DIR, '01-sales-clean.xlsx')), '01-sales-clean.xlsx', 'supermarket');
+    check('xlsx: بيقرأ ويرجّع أوراق', Array.isArray(info.sheets) && info.sheets.length >= 1, JSON.stringify(info.sheets));
+  } catch (e) {
+    check('xlsx: بيقرأ بدون خطأ', false, e.message);
+  }
+  // csv
+  try {
+    const info = await inspect(fs.readFileSync(path.join(DIR, '02-mixed-headers.csv')), '02-mixed-headers.csv', 'supermarket');
+    check('csv: بيقرأ ويرجّع أوراق', Array.isArray(info.sheets) && info.sheets.length >= 1);
+  } catch (e) {
+    check('csv: بيقرأ بدون خطأ', false, e.message);
+  }
+  // ملف تالف (زيب مش سليم) — لازم رسالة عربية مفهومة بدون تفاصيل تقنية
+  try {
+    await inspect(Buffer.from('this is not an xlsx file'), 'broken.xlsx', 'other');
+    check('ملف تالف: بيرمي خطأ', false, 'مفيش خطأ');
+  } catch (e) {
+    check('ملف تالف: رسالة عربية', ARABIC.test(e.message), e.message);
+    check('ملف تالف: مفيش تفاصيل تقنية', !/zip|jszip|central directory|exceljs/i.test(e.message), e.message);
+  }
+  // ملف فاضي
+  try {
+    await inspect(Buffer.alloc(0), 'empty.xlsx', 'other');
+    check('ملف فاضي: بيرمي خطأ', false, 'مفيش خطأ');
+  } catch (e) {
+    check('ملف فاضي: رسالة عربية', ARABIC.test(e.message), e.message);
+  }
+  // امتداد غير مدعوم
+  try {
+    await inspect(Buffer.from('a,b\n1,2'), 'notes.pdf', 'other');
+    check('امتداد غير مدعوم: بيرمي خطأ', false, 'مفيش خطأ');
+  } catch (e) {
+    check('امتداد غير مدعوم: رسالة عربية', ARABIC.test(e.message), e.message);
+  }
+
   fs.writeFileSync(path.join(__dirname, 'results.json'), JSON.stringify({ results, pass, fail, failures }, null, 2));
   console.log('\n=== نتائج الاختبار ===');
   for (const [f, r] of Object.entries(results)) {

@@ -77,8 +77,20 @@ function parseCsv(buffer) {
 async function parseXlsx(buffer) {
   const ExcelJS = require('exceljs');
   const wb = new ExcelJS.Workbook();
-  await wb.xlsx.load(buffer);
+  try {
+    await wb.xlsx.load(buffer);
+  } catch (e) {
+    // أي فشل في قراءة الملف يتحول لرسالة عربية مفهومة (مفيش تفاصيل تقنية للمستخدم)
+    const err = new Error('الملف مش مقروء. جرّب تحفظه بصيغة XLSX أو CSV تاني وارفعه.');
+    err.code = 'UNREADABLE_FILE';
+    throw err;
+  }
   const sheets = [];
+  if (!wb || typeof wb.eachSheet !== 'function') {
+    const err = new Error('الملف مش مقروء. جرّب تحفظه بصيغة XLSX أو CSV تاني وارفعه.');
+    err.code = 'UNREADABLE_FILE';
+    throw err;
+  }
   wb.eachSheet((ws) => {
     const rows = [];
     ws.eachRow({ includeEmpty: false }, (row) => {

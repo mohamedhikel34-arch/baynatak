@@ -11,7 +11,12 @@ function asset(name) {
   }
 }
 
-const price = (n) => new Intl.NumberFormat('en-US').format(n);
+// تنسيق الأرقام بأمان: أي قيمة مش رقم حقيقي تطلع «—» بدل NaN
+const price = (n) => {
+  const v = typeof n === 'number' ? n : Number(n);
+  if (n === null || n === undefined || n === '' || !Number.isFinite(v)) return '—';
+  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(v);
+};
 
 function home({ user, settings, payStatus }) {
   const heroArt = asset('hero-dashboard.svg');

@@ -291,8 +291,6 @@ async function main() {
 
   // رفع جديد للموبايل (نفس التدفق)
   await loginAs('demo@baynatak.local', 'Demo!2345', '/upload');
-  await navigate('/account', 700);
-  await add('13-account-390');
   await navigate('/upload', 900);
   await clickSel('.type-option[data-type="supermarket"]');
   await setFile('#fileInput', FIXTURE);
@@ -306,6 +304,8 @@ async function main() {
 
   await navigate('/report/' + reportId, 900);
   await add('05-report-390');
+  await navigate('/account', 700);
+  await add('13-account-390');
 
   await loginAs('admin@baynatak.local', 'Admin!2345', '/admin');
   await navigate('/admin', 900);

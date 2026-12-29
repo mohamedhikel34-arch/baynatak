@@ -167,6 +167,10 @@
       }
       el.progress.innerHTML = steps(2);
       setTimeout(function () { el.progress.classList.add('hidden'); }, 400);
+      if (!res.body || !res.body.inspection) {
+        el.progress.classList.add('hidden');
+        return showError('تعذّر فحص الملف. جرّب ترفعه تاني، ولو المشكلة كملت حوّله لـCSV.');
+      }
       state.fileId = res.body.fileId;
       state.inspection = res.body.inspection;
       state.types = {};
@@ -198,7 +202,12 @@
 
   /* ---------- المراجعة ---------- */
   function renderReview(payload) {
-    var insp = payload.inspection;
+    var insp = payload && payload.inspection;
+    if (!insp) {
+      // رد غير متوقع: منع أي TypeError خام واعرض رسالة عربية
+      showError('تعذّر فحص الملف. جرّب ترفعه تاني، ولو المشكلة كملت حوّله لـCSV.');
+      return;
+    }
     var cols = insp.columns || [];
     el.review.classList.remove('hidden');
     el.reviewSummary.textContent = nf(insp.rowCount) + ' صف · ' + cols.length + ' عمود · ' + insp.sheets.length + ' ورقة';

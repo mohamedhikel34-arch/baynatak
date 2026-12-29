@@ -281,18 +281,18 @@ function orderStatus({ user, order, settings, payStatus }) {
 function account({ user, settings, payStatus, orders, reports, entitlement }) {
   const rows = reports.map((r) => `
     <tr>
-      <td><a href="/report/${escape(r.id)}">${escape(r.title)}</a><div class="hint">${escape(r.fileName)}</div></td>
-      <td class="nowrap num">${escape((r.analyzedAt || '').slice(0, 10))}</td>
-      <td class="num">${r.summary && r.summary.revenue && r.summary.revenue.value !== null ? price(r.summary.revenue.value) : '—'}</td>
-      <td><a class="btn btn--sm btn--ghost" href="/report/${escape(r.id)}">فتح</a></td>
+      <td data-label="التقرير"><a href="/report/${escape(r.id)}">${escape(r.title)}</a><div class="hint">${escape(r.fileName)}</div></td>
+      <td class="nowrap num" data-label="التاريخ">${escape((r.analyzedAt || '').slice(0, 10))}</td>
+      <td class="num" data-label="الإجمالي">${price(r.summary && r.summary.revenue ? r.summary.revenue.value : null)}</td>
+      <td data-label=""><a class="btn btn--sm btn--ghost" href="/report/${escape(r.id)}">فتح</a></td>
     </tr>`).join('');
   const orderRows = orders.slice(0, 8).map((o) => `
     <tr>
-      <td class="mono" style="font-size:.8rem">${escape(o.id)}</td>
-      <td>${escape(o.fileName)}</td>
-      <td>${escape(o.planLabel)}</td>
-      <td><span class="badge ${o.status === 'completed' ? 'badge--ok' : o.status === 'failed' ? 'badge--danger' : 'badge--warn'}">${escape(statusLabel(o.status))}</span></td>
-      <td class="num">${price(o.amount)} ${escape(o.currency)}</td>
+      <td class="mono" style="font-size:.8rem" data-label="الطلب">${escape(o.id)}</td>
+      <td data-label="الملف">${escape(o.fileName)}</td>
+      <td data-label="الباقة">${escape(o.planLabel)}</td>
+      <td data-label="الحالة"><span class="badge ${o.status === 'completed' ? 'badge--ok' : o.status === 'failed' ? 'badge--danger' : 'badge--warn'}">${escape(statusLabel(o.status))}</span></td>
+      <td class="num" data-label="المبلغ">${price(o.amount)} ${escape(o.currency)}</td>
     </tr>`).join('');
   const body = `
 <section class="account-hero">

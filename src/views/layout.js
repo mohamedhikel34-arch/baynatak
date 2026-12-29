@@ -1,6 +1,8 @@
 'use strict';
 /** التخطيط العام والهيدر والفوتر والأيقونات */
 
+const ASSET_V = '20261229a';
+
 function escape(s) {
   return String(s === null || s === undefined ? '' : s)
     .replace(/&/g, '&amp;')
@@ -156,10 +158,10 @@ function layout({ title, description = '', user = null, active = '', body = '', 
 <title>${escape(fullTitle)}</title>
 <meta name="description" content="${escape(description || 'ارفع ملف Excel أو CSV واحصل على لوحة مؤشرات وتقرير واضح مبني على بياناتك.')}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles/main.css">
+<link rel="stylesheet" href="/styles/main.css?v=${ASSET_V}">
 <meta name="theme-color" content="#0A3245">
 <meta name="bn-max-file-mb" content="${Number(settings.maxFileMb) || 20}">
-${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
+${scripts.map((s) => `<script src="${s}?v=${ASSET_V}" defer></script>`).join('\n')}
 </head>
 <body class="${escape(bodyClass)}${isAuth ? ' page-auth' : ''}">
 ${isAuth ? authHeader() : header(user, active)}
@@ -167,7 +169,7 @@ ${isAuth ? authHeader() : header(user, active)}
 ${body}
 </main>
 ${noFooter || isAuth ? '' : footer(settings, payStatus)}
-<script src="/js/app.js" defer></script>
+<script src="/js/app.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`;
 }
