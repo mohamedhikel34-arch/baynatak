@@ -77,3 +77,8 @@
 - إعدادات Supabase: Site URL = https://baynatak.onrender.com، وRedirect URLs فيه `https://baynatak.onrender.com/auth/callback`.
 - **حد الإرسال المدمج: إيميلين في الساعة لكل مشروع** (الرابع رجّع `over_email_send_rate_limit: email rate limit exceeded`)، وفيه تهدئة ~٦٠ ثانية لنفس العنوان. للاستخدام الحقيقي لازم SMTP مخصص (Resend/Brevo مثلاً).
 - التسليم نفسه سريع: الإيميل وصل خلال ثانية من الطلب.
+
+### إعدادات Auth الحالية (Supabase)
+
+- **Confirm email = OFF** (٢٩ ديسمبر): التسجيل بيدخل على طول من غير إيميل تأكيد، عشان حد البريد المدمج (٢/ساعة) ما يبقاش سقف للتسجيلات. الكود بيعمل الحساب عبر Admin API بـ`email_confirm: true` أصلًا.
+- الإيميل مستخدم في **استعادة كلمة المرور فقط** لحد ما يتركب SMTP مخصص (Resend: 3,000/شهر و100/يوم، من غير كارت).
