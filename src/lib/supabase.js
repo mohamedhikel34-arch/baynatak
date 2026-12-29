@@ -105,6 +105,38 @@ const auth = {
     }
     return data; // { access_token, refresh_token, user }
   },
+  // إرسال إيميل استعادة كلمة المرور (بريد Supabase المدمج)
+  async recover({ email, redirectTo }) {
+    const res = await fetch(base() + '/auth/v1/recover', {
+      method: 'POST',
+      headers: { apikey: config.supabase.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, redirect_to: redirectTo }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.msg || data.error_description || `تعذّر إرسال لينك الاستعادة (${res.status})`);
+      err.status = res.status;
+      err.detail = data;
+      throw err;
+    }
+    return data;
+  },
+  // تعيين كلمة مرور جديدة باستخدام توكن المستخدم
+  async setPassword(accessToken, password) {
+    const res = await fetch(base() + '/auth/v1/user', {
+      method: 'PUT',
+      headers: { apikey: config.supabase.anonKey, Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.msg || data.error_description || 'تعذّر تعيين كلمة المرور.');
+      err.status = res.status;
+      err.detail = data;
+      throw err;
+    }
+    return data;
+  },
   async getUser(accessToken) {
     const res = await fetch(base() + '/auth/v1/user', {
       headers: { apikey: config.supabase.anonKey, Authorization: `Bearer ${accessToken}` },

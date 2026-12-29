@@ -68,6 +68,8 @@ const config = {
   isProd: env.NODE_ENV === 'production',
   cookieSecure: env.COOKIE_SECURE !== undefined ? /^(1|true|yes|on)$/i.test(env.COOKIE_SECURE) : env.NODE_ENV === 'production',
   sitePassword: env.SITE_PASSWORD || '',
+  // رابط الموقع العام (يُستخدم في لينك استعادة كلمة المرور)
+  siteUrl: (env.SITE_URL || '').replace(/\/$/, ''),
   trustProxy: bool(env.TRUST_PROXY, false),
 };
 

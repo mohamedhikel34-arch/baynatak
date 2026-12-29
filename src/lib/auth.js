@@ -171,6 +171,35 @@ async function signIn(email, password) {
   return { user: profile, cookies: authCookies(tokens) };
 }
 
+/** إرسال لينك استعادة كلمة المرور عبر بريد Supabase المدمج */
+async function requestPasswordReset(email, redirectTo) {
+  const clean = String(email || '').trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean)) throw new HttpError(400, 'اكتب بريدًا إلكترونيًا صحيحًا.');
+  if (!supabaseMode()) throw new HttpError(503, 'استعادة كلمة المرور متاحة في وضع Supabase فقط.');
+  await sb.auth.recover({ email: clean, redirectTo });
+  return true;
+}
+
+/** تحويل توكنات لينك الاستعادة إلى جلسة عادية */
+async function completeRecovery({ accessToken, refreshToken }) {
+  if (!supabaseMode()) throw new HttpError(503, 'غير متاح في هذا الوضع.');
+  const authUser = await sb.auth.getUser(accessToken);
+  if (!authUser || !authUser.id) throw new HttpError(401, 'لينك الاستعادة غير صالح أو انتهت صلاحيته.');
+  const profile = await require('./sb-store').users.byId(authUser.id);
+  if (!profile) throw new HttpError(403, 'الحساب موجود لكن البروفايل مش متسجل. كلّم الدعم.');
+  return { user: profile, cookies: authCookies({ access_token: accessToken, refresh_token: refreshToken || '' }) };
+}
+
+/** تعيين كلمة مرور جديدة بجلسة الاستعادة ثم تسجيل الدخول */
+async function setNewPassword(accessToken, newPassword) {
+  if (!supabaseMode()) throw new HttpError(503, 'غير متاح في هذا الوضع.');
+  if (String(newPassword || '').length < 8) throw new HttpError(400, 'كلمة المرور لازم 8 أحرف على الأقل.');
+  const authUser = await sb.auth.getUser(accessToken);
+  if (!authUser || !authUser.email) throw new HttpError(401, 'انتهت الجلسة. افتح لينك الاستعادة تاني.');
+  await sb.auth.setPassword(accessToken, newPassword);
+  return signIn(authUser.email, newPassword);
+}
+
 /** إنشاء حساب عبر Supabase Auth ثم تسجيل الدخول */
 async function signUp({ name, email, password }) {
   const clean = String(email || '').trim().toLowerCase();
@@ -227,6 +256,7 @@ function clearSupabaseCookies(res) {
 
 module.exports = {
   isOwnerEmail,
+  AT_COOKIE_NAME: AT_COOKIE,
   COOKIE,
   hashPassword,
   verifyPassword,
@@ -240,6 +270,9 @@ module.exports = {
   createUser,
   ensureSeedUsers,
   supabaseMode,
+  requestPasswordReset,
+  completeRecovery,
+  setNewPassword,
   signIn,
   signUp,
   resolveUser,

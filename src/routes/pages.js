@@ -10,7 +10,7 @@ const sbStore = require('../lib/sb-store');
 const sb = require('../lib/supabase');
 const payments = require('../payments');
 const views = require('../views');
-const { HttpError, sendHtml, redirect, readBody, parseCookies, setCookie } = require('../lib/http');
+const { HttpError, sendHtml, sendJson, redirect, readBody, parseCookies, setCookie } = require('../lib/http');
 
 let settingsCache = null;
 
@@ -215,6 +215,75 @@ post('/report/:id/delete', async (req, res, params, ctx) => {
 });
 
 /* ================= الحساب ================= */
+
+/* ================= استعادة كلمة المرور ================= */
+function siteBase(req) {
+  if (config.siteUrl) return config.siteUrl;
+  const proto = String(req.headers['x-forwarded-proto'] || 'http').split(',')[0].trim();
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'localhost:4173').split(',')[0].trim();
+  return `${proto}://${host}`;
+}
+
+get('/forgot-password', (req, res, params, ctx) => {
+  if (ctx.user) return redirect(res, '/account');
+  sendHtml(res, 200, views.forgot({ ...ctx }));
+});
+
+post('/forgot-password', async (req, res, params, ctx) => {
+  const body = parseForm(await readBody(req, 32 * 1024));
+  const email = String(body.email || '').trim();
+  let error = null;
+  try {
+    await auth.requestPasswordReset(email, siteBase(req) + '/auth/callback');
+  } catch (e) {
+    // مفيش تسريب: لو الإيميل مش موجود أو الإرسال فشل، الرسالة تفضل عامة
+    if (e.status && e.status >= 500) error = 'تعذّر إرسال اللينك دلوقتي. جرّب بعد شوية.';
+  }
+  sendHtml(res, 200, views.forgot({ ...ctx, sent: !error, error, email }));
+});
+
+get('/auth/callback', (req, res, params, ctx) => {
+  sendHtml(res, 200, views.authCallback({ ...ctx }));
+});
+
+post('/auth/recovery', async (req, res) => {
+  const raw = await readBody(req, 16 * 1024);
+  let body = {};
+  try { body = JSON.parse(raw.toString('utf8') || '{}'); } catch (_e) { body = {}; }
+  try {
+    const out = await auth.completeRecovery({ accessToken: body.access_token, refreshToken: body.refresh_token });
+    res.setHeader('Set-Cookie', out.cookies);
+    sendJson(res, 200, { ok: true });
+  } catch (e) {
+    sendJson(res, e.status || 400, { error: e.message || 'تعذّر التحقق من اللينك.' });
+  }
+});
+
+get('/reset-password', (req, res, params, ctx) => {
+  if (!ctx.user) return redirect(res, '/forgot-password');
+  sendHtml(res, 200, views.resetPassword({ ...ctx }));
+});
+
+post('/reset-password', async (req, res, params, ctx) => {
+  if (!ctx.user) return redirect(res, '/forgot-password');
+  const body = parseForm(await readBody(req, 32 * 1024));
+  const pw = String(body.password || '');
+  if (pw !== String(body.confirm || '')) {
+    return sendHtml(res, 400, views.resetPassword({ ...ctx, error: 'كلمتا المرور مش متطابقتين.' }));
+  }
+  if (pw.length < 8) {
+    return sendHtml(res, 400, views.resetPassword({ ...ctx, error: 'كلمة المرور لازم 8 أحرف على الأقل.' }));
+  }
+  try {
+    const cookies = parseCookies(req);
+    const out = await auth.setNewPassword(cookies[auth.AT_COOKIE_NAME] || '', pw);
+    res.setHeader('Set-Cookie', out.cookies);
+    redirect(res, '/account?pw=1');
+  } catch (e) {
+    sendHtml(res, e.status || 400, views.resetPassword({ ...ctx, error: e.message || 'تعذّر تعيين كلمة المرور.' }));
+  }
+});
+
 post('/login', async (req, res, params, ctx) => {
   const body = parseForm(await readBody(req, 64 * 1024));
   const email = String(body.email || '').trim().toLowerCase();

@@ -34,6 +34,7 @@ function login({ user, settings, payStatus, next = '/upload', error = null, tab 
           </div>
         </div>
         <button class="btn btn--primary btn--block btn--lg" type="submit" data-submit-label="دخول">دخول</button>
+        <p class="form-note" style="text-align:center"><a href="/forgot-password">نسيت كلمة المرور؟</a></p>
       </form>
 
       <form method="post" action="/signup" id="signupForm" class="auth-form ${isSignup ? '' : 'hidden'}" data-auth-form>
@@ -337,4 +338,121 @@ function statusLabel(s) {
   }[s] || s;
 }
 
-module.exports = { login, upload, payment, paymentResult, orderStatus, account, statusLabel };
+function forgot({ user, settings, payStatus, error = null, sent = false, email = '' }) {
+  const body = `
+<section class="auth-page">
+  <div class="auth-panel">
+    <div class="auth-panel-inner">
+      <p class="auth-eyebrow">استعادة الحساب</p>
+      <h1 class="auth-title">نسيت كلمة المرور؟</h1>
+      <p class="auth-sub">اكتب بريدك، وهنبعتلك لينك تعيّن بيه كلمة مرور جديدة. اللينك صالح لمرة واحدة ومدة محدودة.</p>
+      ${error ? `<div class="notice notice--danger" role="alert" style="margin-bottom:1.1rem">${icon('alert', 16)} <span>${escape(error)}</span></div>` : ''}
+      ${sent ? `<div class="notice notice--ok" style="margin-bottom:1.1rem">${icon('check', 16)} <span>لو البريد ده مسجّل عندنا، بعتنالك لينك استعادة. بص على صندوق الوارد (والسبام).</span></div>` : ''}
+      <form method="post" action="/forgot-password" class="auth-form">
+        <div class="field">
+          <label for="fp-email">البريد الإلكتروني</label>
+          <div class="field-control"><span class="field-icon">${icon('mail', 18)}</span>
+            <input class="input" id="fp-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" dir="ltr" required value="${escape(email)}">
+          </div>
+        </div>
+        <button class="btn btn--primary btn--block btn--lg" type="submit">ابعت لينك الاستعادة</button>
+      </form>
+      <p class="form-note" style="margin-top:1rem"><a href="/login">رجوع لتسجيل الدخول</a></p>
+    </div>
+  </div>
+  <aside class="auth-aside" aria-hidden="true">
+    <div class="auth-aside-inner">
+      <span class="auth-aside-pill">${icon('shield', 15)} حسابك محمي</span>
+      <h2>لينك واحد…<br>وكلمة مرور جديدة.</h2>
+      <p>مش بنبعت كلمة المرور نفسها في أي إيميل. اللينك بيفتح صفحة تختار منها كلمة مرور جديدة، وبعدها الجلسات القديمة بتفضل زي ما هي.</p>
+    </div>
+  </aside>
+</section>`;
+  return layout({ title: 'استعادة كلمة المرور', user, active: 'login', body, settings, payStatus });
+}
+
+function resetPassword({ user, settings, payStatus, error = null }) {
+  const body = `
+<section class="auth-page">
+  <div class="auth-panel">
+    <div class="auth-panel-inner">
+      <p class="auth-eyebrow">خطوة أخيرة</p>
+      <h1 class="auth-title">عيّن كلمة مرور جديدة</h1>
+      <p class="auth-sub">اختار كلمة مرور قوية (8 أحرف على الأقل) ومتستخدمهاش في مكان تاني.</p>
+      ${error ? `<div class="notice notice--danger" role="alert" style="margin-bottom:1.1rem">${icon('alert', 16)} <span>${escape(error)}</span></div>` : ''}
+      <form method="post" action="/reset-password" class="auth-form" data-auth-form>
+        <div class="field">
+          <label for="np">كلمة المرور الجديدة</label>
+          <div class="field-control"><span class="field-icon">${icon('lock', 18)}</span>
+            <input class="input" id="np" name="password" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8" required data-pw-source>
+            <button class="field-reveal" type="button" data-reveal="np" aria-label="إظهار كلمة المرور">${icon('eye', 18)}</button>
+          </div>
+          <ul class="pw-rules" data-pw-rules><li data-rule="len">8 أحرف على الأقل</li><li data-rule="num">فيه رقم</li></ul>
+        </div>
+        <div class="field">
+          <label for="np2">تأكيد كلمة المرور</label>
+          <div class="field-control"><span class="field-icon">${icon('lock', 18)}</span>
+            <input class="input" id="np2" name="confirm" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8" required>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--block btn--lg" type="submit" data-submit-label="حفظ ودخول">حفظ ودخول</button>
+      </form>
+    </div>
+  </div>
+  <aside class="auth-aside" aria-hidden="true">
+    <div class="auth-aside-inner">
+      <span class="auth-aside-pill">${icon('lock', 15)} أمان</span>
+      <h2>كلمة مرور جديدة،<br>وحسابك زي ما هو.</h2>
+      <p>تقاريرك وطلباتك مش هتتأثر. بعد الحفظ هتدخل على حسابك على طول.</p>
+    </div>
+  </aside>
+</section>`;
+  return layout({ title: 'كلمة مرور جديدة', user, active: 'login', body, settings, payStatus, scripts: ['/js/app.js'] });
+}
+
+function authCallback({ user, settings, payStatus }) {
+  const body = `
+<section class="auth-page">
+  <div class="auth-panel">
+    <div class="auth-panel-inner" id="cbBox">
+      <p class="auth-eyebrow">استعادة الحساب</p>
+      <h1 class="auth-title">بنتأكد من اللينك…</h1>
+      <p class="auth-sub" id="cbMsg">لحظة واحدة.</p>
+      <p class="form-note"><a href="/forgot-password">اطلب لينك جديد</a></p>
+    </div>
+  </div>
+  <aside class="auth-aside" aria-hidden="true"><div class="auth-aside-inner">
+    <span class="auth-aside-pill">${icon('shield', 15)} أمان</span>
+    <h2>لينك لمرة واحدة.</h2>
+    <p>لو اللينك انتهت صلاحيته، اطلب واحد جديد من نفس الصفحة.</p>
+  </div></aside>
+</section>
+<script>
+(function () {
+  var box = document.getElementById('cbBox');
+  var msg = document.getElementById('cbMsg');
+  function fail(t) {
+    var d = document.createElement('div');
+    d.className = 'notice notice--danger';
+    d.setAttribute('role', 'alert');
+    d.textContent = t;
+    box.insertBefore(d, box.querySelector('.form-note'));
+    document.querySelector('.auth-title').textContent = 'اللينك مش صالح';
+  }
+  var hash = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  var query = new URLSearchParams(location.search || '');
+  var at = hash.get('access_token') || query.get('access_token');
+  var rt = hash.get('refresh_token') || query.get('refresh_token') || '';
+  var err = hash.get('error_description') || query.get('error_description') || query.get('error');
+  if (err) return fail('اللينك انتهت صلاحيته أو مستخدم قبل كده. اطلب لينك جديد.');
+  if (!at) return fail('مفيش توكن في اللينك. اطلب لينك استعادة جديد.');
+  msg.textContent = 'ثانية واحدة…';
+  fetch('/auth/recovery', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ access_token: at, refresh_token: rt }) })
+    .then(function (r) { if (r.ok) { location.replace('/reset-password'); } else { return r.json().then(function (j) { fail(j.error || 'تعذّر التحقق من اللينك.'); }); } })
+    .catch(function () { fail('حصل خطأ في الاتصال. جرّب تفتح اللينك تاني.'); });
+})();
+</script>`;
+  return layout({ title: 'تأكيد لينك الاستعادة', user, active: 'login', body, settings, payStatus });
+}
+
+module.exports = { login, forgot, resetPassword, authCallback, upload, payment, paymentResult, orderStatus, account, statusLabel };
