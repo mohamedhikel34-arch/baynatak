@@ -56,7 +56,7 @@ const config = {
   dataBackend: (env.DATA_BACKEND || 'local').toLowerCase(),
   adminEmail: env.ADMIN_EMAIL || '',
   // إيميلات المالك: حساب غير محدود (بدون دفع وبدون سقف) — من متغير بيئة أو الإيميل الافتراضي
-  ownerEmails: (env.OWNER_EMAILS || 'mohamedhikel34@gmail.com')
+  ownerEmails: (env.OWNER_EMAILS || '')
     .split(',')
     .map((x) => x.trim().toLowerCase())
     .filter(Boolean),
